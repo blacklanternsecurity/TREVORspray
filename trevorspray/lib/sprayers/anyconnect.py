@@ -154,23 +154,17 @@ class AnyConnect(BaseSprayModule):
                 except KeyError:
                     pass
                 try:
-                    tunnelgroup = tunnelgroups[
-                        input(
-                            f'[USER] Select group: [{"|".join(tunnelgroups.keys())}]: '
-                        )
-                    ]
+                    tunnelgroup = tunnelgroups[input(f"[USER] Select group: [{'|'.join(tunnelgroups.keys())}]: ")]
                     selected_tunnelgroup = tunnelgroup
                 except KeyError:
                     log.error("Invalid choice.")
-                log.debug(f'Using tunnel group {selected_tunnelgroup["groupname"]}:')
+                log.debug(f"Using tunnel group {selected_tunnelgroup['groupname']}:")
                 for k, v in selected_tunnelgroup.items():
                     log.debug(f"    {k}: {v}")
 
         if selected_tunnelgroup:
             log.info(f'Using tunnel group "{selected_tunnelgroup["groupname"]}"')
-            self.request_data = self.request_data.replace(
-                "{groupxml}", selected_tunnelgroup.pop("groupxml", "")
-            )
+            self.request_data = self.request_data.replace("{groupxml}", selected_tunnelgroup.pop("groupxml", ""))
             self.globalparams.update(selected_tunnelgroup)
 
         return True

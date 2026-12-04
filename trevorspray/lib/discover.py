@@ -39,9 +39,7 @@ class DomainDiscovery:
         openid_configuration = self.openid_configuration()
         self.printjson(openid_configuration)
         authorization_endpoint = openid_configuration.get("authorization_endpoint", "")
-        uuid_regex = re.compile(
-            r"[0-9a-f]{8}\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\b[0-9a-f]{12}"
-        )
+        uuid_regex = re.compile(r"[0-9a-f]{8}\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\b[0-9a-f]{12}")
         matches = uuid_regex.findall(authorization_endpoint)
         if matches:
             log.success(f'Tenant ID: "{matches[0]}"')
@@ -63,16 +61,16 @@ class DomainDiscovery:
             loot_file = loot_dir / f"recon_{self.domain}_other_tenant_domains.txt"
             update_file(loot_file, msoldomains)
             log.info(f"Wrote {len(msoldomains):,} domains to {loot_file}")
-            
+
             if self.trevor.options.export_tenants:
-                filtered_domains = [d for d in msoldomains if 'onmicrosoft.com' not in d.lower()]
+                filtered_domains = [d for d in msoldomains if "onmicrosoft.com" not in d.lower()]
                 export_file = Path(self.trevor.options.export_tenants)
                 export_file.parent.mkdir(parents=True, exist_ok=True)
-                with open(export_file, 'w') as f:
+                with open(export_file, "w") as f:
                     for domain in filtered_domains:
                         f.write(f"{domain}\n")
                 log.success(f"Exported {len(filtered_domains)} domains to {export_file}")
-        
+
         self.onedrive_tenantnames()
 
     @staticmethod
@@ -86,7 +84,7 @@ class DomainDiscovery:
         if self._openid_configuration is None:
             url = f"https://login.windows.net/{self.domain}/.well-known/openid-configuration"
             log.info(f"Checking OpenID configuration at {url}")
-            log.info(f'NOTE: You can spray against "token_endpoint" with --url!!')
+            log.info('NOTE: You can spray against "token_endpoint" with --url!!')
 
             content = dict()
             with suppress(Exception):
@@ -161,9 +159,7 @@ class DomainDiscovery:
                 match = cname_regex.search(target)
                 if match:
                     tenantname = match.group(1)
-                    log.success(
-                        f'Found tenant "{tenantname}" via DKIM selector {qname} -> {target}'
-                    )
+                    log.success(f'Found tenant "{tenantname}" via DKIM selector {qname} -> {target}')
                     found.append(tenantname)
                 else:
                     log.debug(f"DKIM CNAME {target} did not match Microsoft pattern")
@@ -239,13 +235,11 @@ class DomainDiscovery:
 
             self._onedrive_tenantnames = []
 
-            log.info(f"Checking OneDrive instances")
+            log.info("Checking OneDrive instances")
 
             tenantname_override = self.trevor.runtimeparams.get("tenantname", "")
-            for tenantname in (
-                [tenantname_override] if tenantname_override else self.tenantnames
-            ):
-                url = f'https://{tenantname}-my.sharepoint.com/personal/TESTUSER_{"_".join(self.domain.split("."))}/_layouts/15/onedrive.aspx'
+            for tenantname in [tenantname_override] if tenantname_override else self.tenantnames:
+                url = f"https://{tenantname}-my.sharepoint.com/personal/TESTUSER_{'_'.join(self.domain.split('.'))}/_layouts/15/onedrive.aspx"
 
                 status_code = 0
                 with suppress(Exception):
@@ -255,9 +249,7 @@ class DomainDiscovery:
                     log.success(f'Tenant "{tenantname}" confirmed via OneDrive: {url}')
                     self._onedrive_tenantnames.append(tenantname)
                 else:
-                    log.warning(
-                        f'Hosted OneDrive instance for "{tenantname}" does not exist'
-                    )
+                    log.warning(f'Hosted OneDrive instance for "{tenantname}" does not exist')
             self._onedrive_tenantnames = list(set(self._onedrive_tenantnames))
 
         return self._onedrive_tenantnames
@@ -280,10 +272,7 @@ class DomainDiscovery:
                 f"mx.{self.domain}/autodiscover/autodiscover.xml",
                 f"{self.domain}/autodiscover/autodiscover.xml",
             ]
-            urls += [
-                f'{mx.split()[-1].strip(".")}/autodiscover/autodiscover.xml'
-                for mx in self.mxrecords()
-            ]
+            urls += [f"{mx.split()[-1].strip('.')}/autodiscover/autodiscover.xml" for mx in self.mxrecords()]
             if self.trevor.options.url:
                 parsed_url = urlparse(self.trevor.options.url)
                 base_url = urlunparse(parsed_url._replace(query="", path=""))
@@ -299,9 +288,7 @@ class DomainDiscovery:
                         url = f"{scheme}{u}"
                         pool.submit(request, url=url, headers=headers, retries=0)
                 for r in pool.results(wait=True):
-                    response_headers = {
-                        k.lower(): v for k, v in getattr(r, "headers", {}).items()
-                    }
+                    response_headers = {k.lower(): v for k, v in getattr(r, "headers", {}).items()}
                     if (
                         r is not None
                         and type(r) != str
@@ -360,9 +347,7 @@ class DomainDiscovery:
             r = request(
                 "POST",
                 url,
-                headers={
-                    "Authorization": "NTLM TlRMTVNTUAABAAAAB4IIogAAAAAAAAAAAAAAAAAAAAAGAbEdAAAADw=="
-                },
+                headers={"Authorization": "NTLM TlRMTVNTUAABAAAAB4IIogAAAAAAAAAAAAAAAAAAAAAGAbEdAAAADw=="},
                 timeout=3,
             )
             ntlm_info = {}
@@ -375,9 +360,7 @@ class DomainDiscovery:
             if ntlm_info:
                 netbios_domain = ntlm_info.get(
                     "DNS_Domain_name",
-                    ntlm_info.get(
-                        "DNS_Tree_Name", ntlm_info.get("NetBIOS_Domain_Name", "")
-                    ),
+                    ntlm_info.get("DNS_Tree_Name", ntlm_info.get("NetBIOS_Domain_Name", "")),
                 )
                 log.success(f'Found internal domain via NTLM: "{netbios_domain}"')
                 ntlm_info.pop("Timestamp", "")

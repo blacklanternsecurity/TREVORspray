@@ -221,15 +221,11 @@ def ntlmdecode(authenticate_header):
     try:
         st = base64.b64decode(st_raw)
     except Exception:
-        raise Exception(
-            f"Input seems to be a non-valid base64-encoded string: '{authenticate_header}'"
-        )
+        raise Exception(f"Input seems to be a non-valid base64-encoded string: '{authenticate_header}'")
 
     if not st[:8] == b"NTLMSSP\x00":
         raise Exception("NTLMSSP header not found at start of input string")
 
     return pretty_print_challenge(st)
 
-    raise Exception(
-        f"Unknown message structure.  Have a raw (hex-encoded) message: {hexlify(st)}"
-    )
+    raise Exception(f"Unknown message structure.  Have a raw (hex-encoded) message: {hexlify(st)}")

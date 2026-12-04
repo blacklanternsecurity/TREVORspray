@@ -98,7 +98,7 @@ def ssh_key_encrypted(f=None):
             stdout=sp.DEVNULL,
             stderr=sp.PIPE,
         )
-        if not "incorrect" in p.stderr.decode():
+        if "incorrect" not in p.stderr.decode():
             return False
     except Exception:
         pass
@@ -157,7 +157,7 @@ def request(*args, **kwargs):
     if not prepared and not args and "method" not in kwargs:
         kwargs["method"] = "GET"
 
-    if not "timeout" in kwargs:
+    if "timeout" not in kwargs:
         kwargs["timeout"] = 10
 
     if prepared:
@@ -172,7 +172,7 @@ def request(*args, **kwargs):
     else:
         kwargs["headers"] = headers
 
-    if not "verify" in kwargs:
+    if "verify" not in kwargs:
         kwargs["verify"] = False
 
     while retries == "infinite" or retries >= 0:
@@ -189,9 +189,7 @@ def request(*args, **kwargs):
                     response = session.request(*args, **kwargs)
             else:
                 response = requests.request(*args, **kwargs)
-            log.debug(
-                f"Web response: {response} (Length: {len(response.content)}) headers: {response.headers}"
-            )
+            log.debug(f"Web response: {response} (Length: {len(response.content)}) headers: {response.headers}")
             return response
         except RequestException as e:
             log.debug(f"Web error: {e}")

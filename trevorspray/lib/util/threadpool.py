@@ -17,9 +17,7 @@ class ThreadPool:
         self._stop = False
 
     def start(self):
-        log.debug(
-            f'Starting thread pool "{self.name}" with {self.maxthreads:,} threads'
-        )
+        log.debug(f'Starting thread pool "{self.name}" with {self.maxthreads:,} threads')
         for i in range(self.maxthreads):
             t = ThreadWorker(pool=self, name=f"{self.name}_worker_{i + 1}")
             t.start()
@@ -56,11 +54,7 @@ class ThreadPool:
                 inputThreadAlive = self.inputThread.is_alive()
             except AttributeError:
                 inputThreadAlive = False
-            return (
-                not inputThreadAlive
-                and self.inputQueue.empty()
-                and all(finishedThreads)
-            )
+            return not inputThreadAlive and self.inputQueue.empty() and all(finishedThreads)
 
     def submit(self, callback, *args, **kwargs):
         self.inputQueue.put((callback, args, kwargs))
@@ -129,9 +123,7 @@ class ThreadWorker(threading.Thread):
                 except Exception:
                     import traceback
 
-                    log.error(
-                        f"Error in thread worker {self.name}: {traceback.format_exc()}"
-                    )
+                    log.error(f"Error in thread worker {self.name}: {traceback.format_exc()}")
                     break
                 except KeyboardInterrupt:
                     log.error(f'Thread worker "{self.name}" Interrupted')

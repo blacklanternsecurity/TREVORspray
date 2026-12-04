@@ -36,7 +36,7 @@ class BaseSprayModule:
     retries = "infinite"
 
     def __init__(self, trevor):
-        log.debug(f"Initializing sprayer")
+        log.debug("Initializing sprayer")
 
         self.url = None
         self.trevor = trevor
@@ -45,11 +45,7 @@ class BaseSprayModule:
         elif self.default_url is not None:
             self.url = str(self.default_url)
 
-        if (
-            self.ipv6_url
-            and self.url == self.default_url
-            and self.trevor.options.prefer_ipv6
-        ):
+        if self.ipv6_url and self.url == self.default_url and self.trevor.options.prefer_ipv6:
             self.url = self.ipv6_url
 
         if not self.url:
@@ -80,17 +76,13 @@ class BaseSprayModule:
         try:
             url = self.url.format(**params)
         except Exception as e:
-            log.error(
-                f'Error preparing URL "{self.url}" with the following parameters: {params}: {e} (-v to debug)'
-            )
+            log.error(f'Error preparing URL "{self.url}" with the following parameters: {params}: {e} (-v to debug)')
             if log.level <= logging.DEBUG:
                 import traceback
 
                 log.error(traceback.format_exc())
             url = str(self.url)
-            log.error(
-                f'Continuing with URL "{url}". If this doesn\'t look right, press CTRL+C to cancel.'
-            )
+            log.error(f'Continuing with URL "{url}". If this doesn\'t look right, press CTRL+C to cancel.')
             sleep(4)
 
         if not url.lower().startswith("http"):

@@ -28,19 +28,13 @@ class JumpCloud(BaseSprayModule):
         request = super().create_request(username, password, proxythread)
 
         xsrf_url = "https://console.jumpcloud.com/userconsole/xsrf"
-        xsrf_response = requests.get(
-            xsrf_url, headers=self.headers, proxies=proxythread.proxy_arg
-        )
+        xsrf_response = requests.get(xsrf_url, headers=self.headers, proxies=proxythread.proxy_arg)
         xsrf_token = xsrf_response.json().get("xsrf", "")
         xsrf_cookie = xsrf_response.cookies.get("_xsrf", "")
         if not xsrf_token:
-            log.warning(
-                f"Failed to obtain XSRF token: {xsrf_response}:{xsrf_response.text}"
-            )
+            log.warning(f"Failed to obtain XSRF token: {xsrf_response}:{xsrf_response.text}")
         if not xsrf_cookie:
-            log.warning(
-                f"Failed to obtain XSRF cookie: {xsrf_response}:{xsrf_response.cookies}"
-            )
+            log.warning(f"Failed to obtain XSRF cookie: {xsrf_response}:{xsrf_response.cookies}")
         log.debug(f"Token: {xsrf_token}")
         log.debug(f"Cookie: {xsrf_cookie}")
         cookies = {"_xsrf": xsrf_cookie}

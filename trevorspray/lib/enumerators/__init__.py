@@ -8,9 +8,7 @@ module_choices = {}
 # Then scan for any additional modules
 for file in module_dir.glob("*.py"):
     if file.is_file() and file.stem not in ["base", "__init__"]:
-        modules = importlib.import_module(
-            f"trevorspray.lib.enumerators.{file.stem}", "trevorspray"
-        )
+        modules = importlib.import_module(f"trevorspray.lib.enumerators.{file.stem}", "trevorspray")
 
         for m in modules.__dict__.keys():
             module = getattr(modules, m)
