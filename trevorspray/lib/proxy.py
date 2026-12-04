@@ -22,9 +22,7 @@ class SubnetThread(threading.Thread):
         from trevorproxy.lib.subnet import SubnetProxy
         from trevorproxy.lib.socks import ThreadingTCPServer, SocksProxy
 
-        subnet_proxy = SubnetProxy(
-            interface=self.trevor.options.interface, subnet=self.trevor.options.subnet
-        )
+        subnet_proxy = SubnetProxy(interface=self.trevor.options.interface, subnet=self.trevor.options.subnet)
         try:
             subnet_proxy.start()
             with ThreadingTCPServer(
@@ -32,9 +30,7 @@ class SubnetThread(threading.Thread):
                 SocksProxy,
                 proxy=subnet_proxy,
             ) as server:
-                log.info(
-                    f"Listening on socks5://{self.listen_address}:{self.trevor.options.base_port}"
-                )
+                log.info(f"Listening on socks5://{self.listen_address}:{self.trevor.options.base_port}")
                 server.serve_forever()
         finally:
             subnet_proxy.stop()
@@ -88,9 +84,7 @@ class ProxyThread(threading.Thread):
         while not self.trevor._stop:
             try:
                 if self.initial_delay:
-                    log.verbose(
-                        f"Initial delay for {self} - sleeping for {self.initial_delay:.1f} seconds"
-                    )
+                    log.verbose(f"Initial delay for {self} - sleeping for {self.initial_delay:.1f} seconds")
                     sleep(self.initial_delay)
                     self.initial_delay = 0
 
@@ -116,18 +110,12 @@ class ProxyThread(threading.Thread):
                 password_str = f":{password}" if password else ""
                 with self.trevor.lock:
                     self.trevor.sprayed_counter += 1
-                    if (
-                        not self.trevor.options.force
-                        and not enumerate_users
-                        and login_id in self.trevor.tried_logins
-                    ):
+                    if not self.trevor.options.force and not enumerate_users and login_id in self.trevor.tried_logins:
                         log.info(f"Already tried {user}:{password}, skipping.")
                         self._running = False
                         continue
 
-                valid, exists, locked, msg = self.check_cred(
-                    user, password, enumerate_users
-                )
+                valid, exists, locked, msg = self.check_cred(user, password, enumerate_users)
 
                 with self.trevor.lock:
                     self.trevor.tried_logins[login_id] = True
@@ -265,13 +253,9 @@ class ProxyThread(threading.Thread):
         while not success:
             session = requests.Session()
             try:
-                prepared_request = sprayer.create_request(
-                    user, password, self
-                ).prepare()
+                prepared_request = sprayer.create_request(user, password, self).prepare()
             except Exception as e:
-                log.error(
-                    f"Unhandled error in {sprayer.__class__.__name__}.create_request(): {e} (-v to debug)"
-                )
+                log.error(f"Unhandled error in {sprayer.__class__.__name__}.create_request(): {e} (-v to debug)")
                 if log.level <= logging.DEBUG:
                     import traceback
 
@@ -282,12 +266,10 @@ class ProxyThread(threading.Thread):
 
             # randomize user-agent if requested
             if self.trevor.options.random_useragent:
-                current_useragent = prepared_request.headers.get(
-                    "User-Agent", windows_user_agent
+                current_useragent = prepared_request.headers.get("User-Agent", windows_user_agent)
+                prepared_request.headers["User-Agent"] = (
+                    f"{current_useragent} {random.randint(0, 99999)}.{random.randint(0, 99999)}"
                 )
-                prepared_request.headers[
-                    "User-Agent"
-                ] = f"{current_useragent} {random.randint(0,99999)}.{random.randint(0,99999)}"
 
             kwargs = {
                 "timeout": self.trevor.options.timeout,
@@ -319,9 +301,7 @@ class ProxyThread(threading.Thread):
                 valid, exists, locked, msg = sprayer.check_response(response)
                 success = True
             except Exception as e:
-                log.error(
-                    f"Unhandled error in {sprayer.__class__.__name__}.check_response(): {e} (-v to debug)"
-                )
+                log.error(f"Unhandled error in {sprayer.__class__.__name__}.check_response(): {e} (-v to debug)")
                 if log.level <= logging.DEBUG:
                     import traceback
 

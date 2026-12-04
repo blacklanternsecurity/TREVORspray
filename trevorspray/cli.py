@@ -47,7 +47,7 @@ def main():
         "--userpass",
         nargs="+",
         default=[],
-        help="file(s) containing username and password pairs (format: 'username:password')"
+        help="file(s) containing username and password pairs (format: 'username:password')",
     )
     basic_group.add_argument(
         "-u",
@@ -154,12 +154,8 @@ def main():
         action="store_true",
         help="Add a random value to the User-Agent for each request",
     )
-    advanced_group.add_argument(
-        "-6", "--prefer-ipv6", action="store_true", help="Prefer IPv6 over IPv4"
-    )
-    advanced_group.add_argument(
-        "--proxy", help="Proxy to use for HTTP and HTTPS requests"
-    )
+    advanced_group.add_argument("-6", "--prefer-ipv6", action="store_true", help="Prefer IPv6 over IPv4")
+    advanced_group.add_argument("--proxy", help="Proxy to use for HTTP and HTTPS requests")
     advanced_group.add_argument(
         "-v",
         "--verbose",
@@ -180,12 +176,8 @@ def main():
         nargs="+",
         help="Round-robin load-balance through these SSH hosts (user@host) NOTE: Current IP address is also used once per round",
     )
-    ssh_group.add_argument(
-        "-i", "-k", "--key", help="Use this SSH key when connecting to proxy hosts"
-    )
-    ssh_group.add_argument(
-        "-kp", "--key-pass", action="store_true", help=argparse.SUPPRESS
-    )
+    ssh_group.add_argument("-i", "-k", "--key", help="Use this SSH key when connecting to proxy hosts")
+    ssh_group.add_argument("-kp", "--key-pass", action="store_true", help=argparse.SUPPRESS)
     ssh_group.add_argument(
         "-b",
         "--base-port",
@@ -208,7 +200,7 @@ def main():
     subnet_group.add_argument("--interface", help="Interface to send packets on")
 
     try:
-        log.info(f'Command: {" ".join(sys.argv)}')
+        log.info(f"Command: {' '.join(sys.argv)}")
 
         options = parser.parse_args()
 
@@ -219,20 +211,15 @@ def main():
 
         if options.user_enum and not (options.recon and options.users):
             log.error(
-                "--user-enum/-ue requires both --recon and --users (user "
-                "enumeration only runs in that combination)"
+                "--user-enum/-ue requires both --recon and --users (user enumeration only runs in that combination)"
             )
             sys.exit(1)
 
         if options.ssh and options.threads:
-            log.warning(
-                "When --ssh is specified, one thread is spawned per SSH session. Ignoring --threads"
-            )
+            log.warning("When --ssh is specified, one thread is spawned per SSH session. Ignoring --threads")
 
         if options.proxy and options.ssh:
-            log.error(
-                "Cannot specify --proxy with --ssh because the SSH hosts are already used as proxies"
-            )
+            log.error("Cannot specify --proxy with --ssh because the SSH hosts are already used as proxies")
             sys.exit(1)
 
         if options.subnet:
@@ -294,9 +281,7 @@ def main():
         if options.userpass:
             options.userpass = list(util.files_to_list(options.userpass).keys())
         if options.users:
-            options.users = list(
-                util.files_to_list(options.users, lowercase=True).keys()
-            )
+            options.users = list(util.files_to_list(options.users, lowercase=True).keys())
         if options.passwords:
             options.passwords = list(util.files_to_list(options.passwords).keys())
 

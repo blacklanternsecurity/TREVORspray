@@ -29,9 +29,7 @@ class ADFS(BaseSprayModule):
             )
 
         if is_domain(self.url) and not is_url(self.url):
-            log.info(
-                f"Specified URL {self.url} is a domain, autodetecting ADFS AuthURL"
-            )
+            log.info(f"Specified URL {self.url} is a domain, autodetecting ADFS AuthURL")
             adfs_url = userrealm.get("AuthURL", "")
             if adfs_url:
                 log.info(f"Successfully detected ADFS AuthURL: {adfs_url}")
@@ -39,7 +37,7 @@ class ADFS(BaseSprayModule):
                 parsed_url = urlparse(self.url)
             else:
                 log.warn(
-                    f"Failed to detect ADFS AuthURL. Please make sure you specify the full ADFS url (example: https://sts.evilcorp.com/adfs/ls/?client-request-id=&wa=wsignin1.0&wtrealm=urn%3afederation%3aMicrosoftOnline&wctx=cbcxt=&username=&mkt=&lc=)"
+                    "Failed to detect ADFS AuthURL. Please make sure you specify the full ADFS url (example: https://sts.evilcorp.com/adfs/ls/?client-request-id=&wa=wsignin1.0&wtrealm=urn%3afederation%3aMicrosoftOnline&wctx=cbcxt=&username=&mkt=&lc=)"
                 )
 
         if not parsed_url.scheme:

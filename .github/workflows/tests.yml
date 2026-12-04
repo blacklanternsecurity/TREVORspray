@@ -1,0 +1,20 @@
+name: tests
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow_ref }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  python:
+    uses: blacklanternsecurity/release-workflows/.github/workflows/python-tests.yml@2c89f8fec9414c1912e66f48f951ebc43d7facd4 # v1.5.1
+    with:
+      pytest-args: --disable-warnings

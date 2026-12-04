@@ -26,9 +26,7 @@ class TrevorSpray:
         self.lockout_question = False
 
         self.sprayed_counter = 0
-        self.sprayed_possible = max(1, len(self.options.users)) * max(
-            1, len(self.options.passwords)
-        )
+        self.sprayed_possible = max(1, len(self.options.users)) * max(1, len(self.options.passwords))
 
         self.home = Path.home() / ".trevorspray"
         self.home.mkdir(exist_ok=True)
@@ -51,9 +49,7 @@ class TrevorSpray:
             self.subnet_proxy = SubnetThread(trevor=self, daemon=True)
             self.subnet_proxy.start()
 
-        initial_delay_increment = (options.delay + (options.jitter / 2)) / max(
-            1, len(options.ssh)
-        )
+        initial_delay_increment = (options.delay + (options.jitter / 2)) / max(1, len(options.ssh))
         for i, ssh_host in enumerate(threads):
             proxy = ProxyThread(
                 trevor=self,
@@ -68,19 +64,15 @@ class TrevorSpray:
         self.user_enum = False
         self.user_enumerator = None
         if self.options.users and self.options.recon:
-            log.info(f"User enumeration enabled with --recon and --users")
+            log.info("User enumeration enabled with --recon and --users")
             self.user_enum = True
             choices = list(enumerators.module_choices.keys())
-            choice = getattr(self.options, "user_enum", None) or self.runtimeparams.get(
-                "userenum_method", ""
-            )
+            choice = getattr(self.options, "user_enum", None) or self.runtimeparams.get("userenum_method", "")
             while not choice:
                 log.info(
-                    f'Choosing user enumeration method (skip by exporting TREVOR_userenum_method={"|".join(choices)})'
+                    f"Choosing user enumeration method (skip by exporting TREVOR_userenum_method={'|'.join(choices)})"
                 )
-                choice = input(
-                    f'\n[USER] Which user enumeration method would you like to use? ({"|".join(choices)}) '
-                )
+                choice = input(f"\n[USER] Which user enumeration method would you like to use? ({'|'.join(choices)}) ")
                 if choice not in choices:
                     log.error(f'Invalid selection, "{choice}"')
                     choice = ""
@@ -99,9 +91,7 @@ class TrevorSpray:
         self.tried_logins_file = str(self.home / "tried_logins.txt")
         self.existent_users = []
         self.valid_logins = []
-        self.tried_logins = util.read_file(
-            self.tried_logins_file, key=lambda x: x.startswith(f"{self.sprayer.id}")
-        )
+        self.tried_logins = util.read_file(self.tried_logins_file, key=lambda x: x.startswith(f"{self.sprayer.id}"))
 
         self.lock = threading.Lock()
         self._stop = False
@@ -117,9 +107,7 @@ class TrevorSpray:
 
             if self.options.userpass:
                 # username + password pair
-                log.info(
-                    f"Spraying {len(self.options.userpass):,} users against {self.sprayer.url} at {time.ctime()}"
-                )
+                log.info(f"Spraying {len(self.options.userpass):,} users against {self.sprayer.url} at {time.ctime()}")
                 self.spray(user_pass=True)
                 log.info(
                     f"Finished spraying {self.sprayed_counter:,} users against {self.sprayer.url} at {time.ctime()}"
@@ -163,9 +151,7 @@ class TrevorSpray:
         try:
             ready = sprayer.initialize()
         except Exception as e:
-            log.error(
-                f"Unhandled error in {sprayer.__class__.__name__}.initialize(): {e}"
-            )
+            log.error(f"Unhandled error in {sprayer.__class__.__name__}.initialize(): {e}")
             if log.level <= logging.DEBUG:
                 import traceback
 
@@ -222,16 +208,12 @@ class TrevorSpray:
             self.subnet_proxy.stop()
         # write valid users
         util.update_file(self.existent_users_file, self.existent_users)
-        log.info(
-            f"{len(self.existent_users):,} valid users written to {self.existent_users_file}"
-        )
+        log.info(f"{len(self.existent_users):,} valid users written to {self.existent_users_file}")
         # write attempted logins
         util.update_file(self.tried_logins_file, self.tried_logins)
         # write valid logins
         util.update_file(self.valid_logins_file, self.valid_logins)
-        log.info(
-            f"{len(self.valid_logins):,} valid user/pass combos written to {self.valid_logins_file}"
-        )
+        log.info(f"{len(self.valid_logins):,} valid user/pass combos written to {self.valid_logins_file}")
 
     @property
     def finished(self):
@@ -242,7 +224,7 @@ class TrevorSpray:
             domain = tldextract.extract(domain).fqdn
         except Exception:
             return None
-        if not domain in self._discovery:
+        if domain not in self._discovery:
             self._discovery[domain] = DomainDiscovery(self, domain)
         return self._discovery[domain]
 

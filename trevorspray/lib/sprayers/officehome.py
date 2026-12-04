@@ -1,8 +1,5 @@
-import uuid
 import logging
-from contextlib import suppress
 from .msol import MSOL
-from ..looters.msol import MSOLLooter
 
 log = logging.getLogger("trevorspray.sprayers.officehome")
 

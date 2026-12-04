@@ -16,13 +16,9 @@ class TeamsPhotoUserEnum(Enumerator):
         if not self.domain:
             self.domain = str(self.trevor.domain)
             if not self.domain:
-                log.error(
-                    "Failed to determine domain. Please set the environment variable: TREVOR_domain=<domain>"
-                )
+                log.error("Failed to determine domain. Please set the environment variable: TREVOR_domain=<domain>")
                 return False
-            log.info(
-                f'Using domain "{self.domain}" (export TREVOR_domain=<domain> to override)'
-            )
+            log.info(f'Using domain "{self.domain}" (export TREVOR_domain=<domain> to override)')
 
         # determine tenant name
         self.discovery = self.trevor.discovery(self.domain)
@@ -30,9 +26,7 @@ class TeamsPhotoUserEnum(Enumerator):
         if not self.tenantname:
             if self.discovery.onedrive_tenantnames():
                 self.tenantname = self.discovery.onedrive_tenantnames()[0]
-                log.info(
-                    f'Using tenantname "{self.tenantname}" (export TREVOR_tenantname=<tenantname> to override)'
-                )
+                log.info(f'Using tenantname "{self.tenantname}" (export TREVOR_tenantname=<tenantname> to override)')
             else:
                 log.error(
                     "Failed to confirm tenant name via Teams photo. To force, set the environment variable: TREVOR_tenantname=<tenantname>"
@@ -66,4 +60,4 @@ class TeamsPhotoUserEnum(Enumerator):
             msg = f'Confirmed valid user via Teams photo! (Response code "{status_code}")'
             exists = True
 
-        return (valid, exists, locked, msg) 
+        return (valid, exists, locked, msg)

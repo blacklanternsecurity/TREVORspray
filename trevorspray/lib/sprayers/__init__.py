@@ -9,9 +9,7 @@ for file in module_dir.glob("*.py"):
     file = module_dir / file
 
     if file.is_file() and file.stem not in ["base", "__init__"]:
-        modules = importlib.import_module(
-            f"trevorspray.lib.sprayers.{file.stem}", "trevorspray"
-        )
+        modules = importlib.import_module(f"trevorspray.lib.sprayers.{file.stem}", "trevorspray")
 
         for m in modules.__dict__.keys():
             module = getattr(modules, m)

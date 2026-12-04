@@ -76,46 +76,46 @@ class MSOL(BaseSprayModule):
                 log.debug(error)
 
             if "AADSTS50126" in error:
-                msg = f"AADSTS50126: Invalid email or password. Account could exist."
+                msg = "AADSTS50126: Invalid email or password. Account could exist."
 
             elif "AADSTS50128" in error or "AADSTS50059" in error:
                 exists = False
-                msg = f"AADSTS50128: Tenant for account doesn't exist. Check the domain to make sure they are using Azure/O365 services."
+                msg = "AADSTS50128: Tenant for account doesn't exist. Check the domain to make sure they are using Azure/O365 services."
 
             elif "AADSTS90072" in error:
                 valid = True
-                msg = f"AADSTS90072: Valid credential, but not for this tenant."
+                msg = "AADSTS90072: Valid credential, but not for this tenant."
 
             elif "AADSTS530031" in error:
                 valid = True
-                msg = f"AADSTS530031: Valid credential, but access policy does not allow token issuance."
+                msg = "AADSTS530031: Valid credential, but access policy does not allow token issuance."
 
             elif "AADSTS53003" in error:
                 valid = True
-                msg = f"AADSTS53003: Valid credential, but access blocked by Conditional Access policies."
+                msg = "AADSTS53003: Valid credential, but access blocked by Conditional Access policies."
 
             elif "AADSTS50034" in error:
                 exists = False
-                msg = f"AADSTS50034: User does not exist."
+                msg = "AADSTS50034: User does not exist."
 
             elif "AADSTS900023" in error:
                 exists = False
-                msg = f"AADSTS900023: No tenant registered for this domain or invalid domain."
+                msg = "AADSTS900023: No tenant registered for this domain or invalid domain."
 
             elif "AADSTS50076" in error:
                 valid = True
                 # Microsoft MFA response
-                msg = f"AADSTS50076: The response indicates MFA (Microsoft) is in use."
+                msg = "AADSTS50076: The response indicates MFA (Microsoft) is in use."
 
             elif "AADSTS50079" in error:
                 valid = True
                 # Microsoft MFA response
-                msg = f"AADSTS50079: The response indicates MFA (Microsoft) must be onboarded!"
+                msg = "AADSTS50079: The response indicates MFA (Microsoft) must be onboarded!"
 
             elif "AADSTS50055" in error:
                 valid = True
                 # User password is expired
-                msg = f"AADSTS50055: The user's password is expired."
+                msg = "AADSTS50055: The user's password is expired."
 
             elif "AADSTS50131" in error:
                 valid = True
@@ -131,17 +131,17 @@ class MSOL(BaseSprayModule):
                 locked = True
                 exists = None  # M$ gets nasty and sometimes lies about this
                 # Locked out account or Smart Lockout in place
-                msg = f"AADSTS50053: Account appears to be locked."
+                msg = "AADSTS50053: Account appears to be locked."
 
             elif "AADSTS50056" in error:
-                msg = f"AADSTS50056: Account exists but does not have a password in Azure AD."
+                msg = "AADSTS50056: Account exists but does not have a password in Azure AD."
 
             elif "AADSTS80014" in error:
-                msg = f"AADSTS80014: Account exists, but the maximum Pass-through Authentication time was exceeded."
+                msg = "AADSTS80014: Account exists, but the maximum Pass-through Authentication time was exceeded."
 
             elif "AADSTS50057" in error:
                 # Disabled account
-                msg = f"AADSTS50057: The account appears to be disabled."
+                msg = "AADSTS50057: The account appears to be disabled."
 
             else:
                 valid = None

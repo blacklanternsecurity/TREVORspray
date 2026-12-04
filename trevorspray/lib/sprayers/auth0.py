@@ -44,9 +44,7 @@ class Auth0(BaseSprayModule):
         }
 
         # 2 - POST https://auth0.auth0.com/u/login/identifier?state=<state>
-        headers = {
-            "Referrer": f"https://auth0.auth0.com/u/login/identifier?state={state}"
-        }
+        headers = {"Referrer": f"https://auth0.auth0.com/u/login/identifier?state={state}"}
         response_2 = requests.post(
             url,
             proxies=proxythread.proxy_arg,

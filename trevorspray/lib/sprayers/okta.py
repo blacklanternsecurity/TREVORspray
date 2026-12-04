@@ -29,17 +29,11 @@ class Okta(BaseSprayModule):
 
     def initialize(self):
         if not self.trevor.options.delay or self.trevor.options.jitter:
-            log.warning(
-                f"Okta hides lockout failures by default! --delay is recommended."
-            )
+            log.warning("Okta hides lockout failures by default! --delay is recommended.")
 
         while not self.trevor.runtimeparams.get("domain", ""):
             self.trevor.runtimeparams.update(
-                {
-                    "domain": input(
-                        "\n[USER] Enter target domain (e.g. customer.okta.com): "
-                    ).strip()
-                }
+                {"domain": input("\n[USER] Enter target domain (e.g. customer.okta.com): ").strip()}
             )
 
         self.url = self.url.format(**self.trevor.runtimeparams)

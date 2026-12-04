@@ -9,9 +9,7 @@ class Looter:
         self.credential = credential
         self.loot_dir = self.sprayer.trevor.loot_dir
         self.looters = [
-            getattr(self, func)
-            for func in dir(self)
-            if callable(getattr(self, func)) and func.startswith("looter_")
+            getattr(self, func) for func in dir(self) if callable(getattr(self, func)) and func.startswith("looter_")
         ]
 
     def run(self):
